@@ -1,55 +1,96 @@
+import React from "react";
 import { Link } from "react-router-dom";
+import { Shield, Upload, Activity, Bell } from "lucide-react";
+
+const services = [
+  { icon: <Upload size={28} />, title: "Image Upload", description: "Upload skin images" },
+  { icon: <Activity size={28} />, title: "Diagnosis Dashboard", description: "Instant AI insights" },
+  { icon: <Shield size={28} />, title: "Reports & Analytics", description: "Health reports" },
+  { icon: <Bell size={28} />, title: "Notifications", description: "Real-time alerts" },
+];
 
 function Home() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-blue-50 via-blue-100 to-blue-50">
+    <div className="min-h-[calc(100vh-160px)] flex flex-col items-center justify-center relative text-[#e5eef7] px-6 py-12 gap-12">
 
-      {/* Background glowing blobs */}
-      <div className="absolute -top-32 -left-32 h-96 w-96 bg-sky-300/30 rounded-full blur-3xl animate-blob1 mix-blend-multiply" />
-      <div className="absolute top-1/3 -right-28 h-96 w-96 bg-blue-300/25 rounded-full blur-3xl animate-blob2 mix-blend-multiply" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 h-80 w-80 bg-indigo-300/25 rounded-full blur-2xl animate-blob3 mix-blend-multiply" />
+      <div className="absolute inset-0 bg-[#0b0f14] -z-10">
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#1b3a57] opacity-25 blur-[140px]" />
+        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#2a7de1] opacity-20 blur-[140px]" />
+      </div>
 
-      <div className="relative container flex flex-col items-center justify-center text-center py-32 px-4 md:px-0 z-10">
+      <div className="flex flex-col items-center w-full max-w-6xl gap-12">
 
-        {/* Logo */}
-        <img
-          src="/logo.png"
-          alt="DermaX-AI Logo"
-          className="h-32 w-32 mb-6 drop-shadow-2xl"
-        />
+        <section className="flex flex-col md:flex-row items-center justify-between w-full gap-10">
 
-        {/* Website Name with cool gradient (no yellow) */}
-        <h1 className="text-5xl md:text-6xl font-heading font-extrabold mb-4 tracking-tight
-                       bg-gradient-to-r from-blue-600 via-sky-400 to-indigo-600
-                       bg-clip-text text-transparent drop-shadow-md">
-          DermaX-AI
-        </h1>
+          <div className="flex justify-center md:w-1/2">
+            <img
+              src="/logo.png"
+              alt="DermaX AI Logo"
+              className="w-40 h-40 md:w-48 md:h-48 object-contain drop-shadow-xl"
+            />
+          </div>
 
-        {/* Tagline */}
-        <p className="text-xl md:text-2xl font-semibold mb-6 text-blue-900 drop-shadow-sm">
-          AI-Powered Skin Diagnosis
-        </p>
+          <div className="flex flex-col items-center md:items-start text-center md:text-left gap-5 md:w-1/2">
 
-        {/* Description */}
-        <p className="max-w-3xl text-blue-800 mb-12 leading-relaxed text-lg md:text-xl">
-          DermaX-AI leverages advanced Convolutional Neural Networks (CNN) and Vision Transformers (ViT) to accurately detect and classify skin lesions. Our AI-powered platform provides fast, reliable, and easy-to-understand analysis, helping individuals and healthcare professionals identify potential skin conditions early for better treatment outcomes.
-        </p>
+            <h1 className="text-5xl md:text-6xl font-extrabold bg-linear-to-r from-[#2a7de1] to-[#1b3a57] bg-clip-text text-transparent">
+              DermaX-AI
+            </h1>
 
-        {/* CTA Button with fully cool gradient */}
-        <Link
-          to="/services"
-          className="relative inline-flex items-center justify-center px-14 py-4 rounded-3xl font-semibold text-white
-                     bg-gradient-to-r from-blue-600 via-sky-400 to-indigo-600
-                     shadow-lg hover:shadow-[0_0_25px_rgba(59,130,246,0.6)]
-                     transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 overflow-hidden"
-        >
-          Explore Our Services
-          <span className="absolute inset-0 bg-gradient-to-r from-white/25 via-white/10 to-white/0
-                           opacity-0 hover:opacity-40 rounded-3xl transition-opacity duration-300 pointer-events-none"></span>
-        </Link>
+            <p className="text-lg font-medium text-[#a9c1d9]">
+              Healthy skin, powered by intelligence
+            </p>
+
+            <p className="text-sm md:text-base leading-relaxed text-[#d9e2ec] opacity-95 max-w-md">
+              Early skin lesion detection using AI. Upload images and get instant diagnostic insights.
+            </p>
+
+            <Link
+              to="/get-started"
+              className="mt-2 px-8 py-3 rounded-xl text-white font-semibold text-sm
+              bg-linear-to-r from-[#2a7de1] to-[#1b3a57]
+              hover:opacity-90 transition-all duration-300 shadow-lg"
+            >
+              Get Started
+            </Link>
+
+          </div>
+        </section>
+
+        <section className="w-full max-w-6xl">
+
+          <h2 className="text-3xl font-semibold mb-8 text-center text-[#2a7de1]">
+            Our Services
+          </h2>
+
+          <div className="grid md:grid-cols-4 sm:grid-cols-2 gap-8">
+
+            {services.map((service, index) => (
+              <div
+                key={index}
+                className="group p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl shadow-xl shadow-black/30 hover:-translate-y-1 transition-all duration-300 flex flex-col items-center gap-2 text-center hover:bg-white/10"
+              >
+
+                <div className="text-[#2a7de1] group-hover:scale-105 transition duration-300">
+                  {service.icon}
+                </div>
+
+                <p className="font-medium text-lg text-[#e5eef7] group-hover:text-[#2a7de1] transition">
+                  {service.title}
+                </p>
+
+                <p className="text-xs md:text-sm text-[#8fa3b8]">
+                  {service.description}
+                </p>
+
+              </div>
+            ))}
+
+          </div>
+        </section>
 
       </div>
-    </section>
+
+    </div>
   );
 }
 

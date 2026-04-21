@@ -1,76 +1,71 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import { Instagram, Facebook, Twitter } from "lucide-react";
+
 function Footer() {
+
   return (
-    <footer
-      className="w-full bg-gradient-to-r from-blue-50 via-blue-100 to-blue-50/90
-                 backdrop-blur-lg py-6 px-4 md:px-8 text-blue-900 shadow-lg
-                 hover:shadow-[0_4px_30px_rgba(59,130,246,0.3)] transition-all duration-300"
-    >
-      <div className="relative w-full flex flex-col md:flex-row items-start md:items-center justify-between">
+    <footer className="sticky bottom-0 w-full backdrop-blur-3xl bg-white/8 shadow-xl mt-8 py-3 px-5 text-[#e5eef7]">
 
-        {/* Brand - extreme left */}
-        <div className="mb-4 md:mb-0">
-          <h2 className="text-2xl md:text-3xl font-heading font-extrabold tracking-wide
-                         text-blue-800 drop-shadow-md">
-            DermaX-AI
-          </h2>
-          <p className="text-sm mt-1 text-blue-700/80">
-            AI-Powered Skin Diagnosis
+      <div className="absolute top-0 left-0 w-full h-0.5 bg-linear-to-r from-transparent via-[#2a7de1] to-transparent opacity-70" />
+
+      <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-3 items-center text-center md:text-left text-[11px]">
+
+        <div className="flex flex-col items-center md:items-start gap-0.5">
+          <div className="flex items-center gap-2">
+            <img src="/logo.png" alt="DermaX AI" className="w-6 h-6 drop-shadow-lg" />
+            <span className="text-sm font-semibold text-[#2a7de1]">
+              DermaX-AI
+            </span>
+          </div>
+
+          <p className="text-[9px] text-[#8fa3b8]">
+            Early skin detection powered by AI
           </p>
         </div>
 
-        {/* Quick Links + Copyright - center */}
-        <div className="mb-4 md:mb-0 md:absolute left-1/2 transform md:-translate-x-1/2 flex flex-col items-center">
-          {/* Quick Links */}
-          <h3 className="text-lg font-semibold mb-2 text-blue-900 drop-shadow-sm">
-            Quick Links
-          </h3>
-          <ul className="flex gap-6 text-sm mb-2">
-            <li>
-              <a
-                href="/about"
-                className="text-blue-900/90 hover:text-blue-600 hover:drop-shadow-md
-                           transition-all duration-300"
-              >
-                About
-              </a>
-            </li>
-            <li>
-              <a
-                href="/services"
-                className="text-blue-900/90 hover:text-blue-600 hover:drop-shadow-md
-                           transition-all duration-300"
-              >
-                Services
-              </a>
-            </li>
-            <li>
-              <a
-                href="/contact"
-                className="text-blue-900/90 hover:text-blue-600 hover:drop-shadow-md
-                           transition-all duration-300"
-              >
-                Contact
-              </a>
-            </li>
-          </ul>
+        <div className="flex flex-col gap-0.5">
+          <h3 className="text-white font-medium text-[11px]">Quick Links</h3>
 
-          {/* Copyright */}
-          <p className="text-sm text-blue-700/80">
-            © {new Date().getFullYear()} DermaX-AI. All rights reserved.
-          </p>
-        </div>
-
-        {/* Contact - extreme right */}
-        <div className="flex flex-col items-end">
-          <h3 className="text-lg font-semibold mb-2 text-blue-900 drop-shadow-sm">
-            Contact
-          </h3>
-          <div className="text-sm text-blue-700/80 flex flex-col gap-1">
-            <p>Phone: +91 XXXXXXXXXX</p>
-            <p>Email: support@dermaxai.com</p>
+          <div className="flex gap-3 flex-wrap justify-center md:justify-start text-[11px]">
+            <Link to="/get-started" className="hover:text-[#2a7de1] transition-colors duration-300">
+              Get Started
+            </Link>
+            <Link to="/services" className="hover:text-[#2a7de1] transition-colors duration-300">
+              Services
+            </Link>
+            <Link to="/about" className="hover:text-[#2a7de1] transition-colors duration-300">
+              About Us
+            </Link>
           </div>
         </div>
+
+        <div className="flex flex-col items-center md:items-end gap-1">
+          <h3 className="text-white font-medium text-[11px]">Follow Us</h3>
+
+          <div className="flex gap-3 text-sm text-[#e5eef7]">
+
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+              <Instagram className="hover:text-[#2a7de1] cursor-pointer transition-colors duration-300" />
+            </a>
+
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
+              <Facebook className="hover:text-[#2a7de1] cursor-pointer transition-colors duration-300" />
+            </a>
+
+            <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer">
+              <Twitter className="hover:text-[#2a7de1] cursor-pointer transition-colors duration-300" />
+            </a>
+
+          </div>
+        </div>
+
       </div>
+
+      <div className="text-center text-[9px] mt-2 text-[#8fa3b8]">
+        © {new Date().getFullYear()} DermaX-AI. All Rights Reserved.
+      </div>
+
     </footer>
   );
 }

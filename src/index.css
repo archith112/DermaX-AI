@@ -1,192 +1,52 @@
 @import "tailwindcss";
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
 
-@theme {
-  --color-primary: #2563eb;
-  --color-secondary: #0f3d6e;
-  --color-accent: #38bdf8;
-  --color-lightblue: #eef6ff;
-  --color-glass: rgba(255, 255, 255, 0.65);
+@layer base {
+  :root {
+    --blue-jay: #2a7de1;
+    --indigo-dye: #1b3a57;
+    --gunmetal: #2a3439;
+    --rich-black: #0b0f14;
+    --bole: #6f4e37;
+  }
 
-  --color-textlight: #ffffff;
-  --color-textdark: #0f172a;
-  --color-textmuted: #64748b;
-  --color-textaccent: #1e3a8a;
-
-  --color-border: rgba(148, 163, 184, 0.25);
-
-  --font-body: "Poppins", sans-serif;
-  --font-heading: "Poppins", sans-serif;
-
-  --shadow-soft: 0 12px 30px rgba(15, 61, 110, 0.18);
-  --shadow-glass: 0 12px 40px rgba(37, 99, 235, 0.25);
-  --shadow-glow: 0 0 35px rgba(56, 189, 248, 0.45);
-}
-
-/* Base */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-body {
-  @apply font-body text-textdark antialiased;
-  background: linear-gradient(135deg, #f0f5ff, #ffffff);
-  color: var(--color-textdark);
-}
-
-/* Headings */
-h1, h2, h3, h4, h5, h6 {
-  @apply font-heading font-semibold tracking-tight;
-  color: var(--color-textaccent);
-}
-
-/* Links */
-a {
-  @apply text-textdark transition-all duration-300 font-medium;
-}
-a:hover {
-  color: var(--color-primary);
-  text-shadow: 0 0 6px rgba(37, 99, 235, 0.4);
-}
-
-/* Buttons */
-button {
-  @apply relative overflow-hidden font-semibold text-textlight px-6 py-2 transition-all duration-300;
-  background: linear-gradient(135deg, #2563eb, #38bdf8);
-  box-shadow: var(--shadow-soft);
-  text-shadow: 0 0 4px rgba(255, 255, 255, 0.4);
-  border-radius: 0.5rem;
-}
-button::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-button:hover::after {
-  opacity: 1;
-}
-button:hover {
-  transform: translateY(-2px) scale(1.05);
-  box-shadow: var(--shadow-glow);
-}
-
-/* Sections */
-section {
-  @apply py-28 px-6 transition-all duration-500;
-}
-
-/* Container */
-.container {
-  @apply max-w-7xl mx-auto px-4;
-}
-
-/* Cards – Glassmorphism */
-.card {
-  background: var(--color-glass);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-glass);
-  @apply p-10 transition-all duration-300 opacity-0 transform translate-y-5;
-  animation: fadeUp 0.8s forwards;
-}
-.card:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: var(--shadow-glow);
-}
-
-@keyframes fadeUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  body {
+    background: var(--rich-black);
+    color: #e5eef7;
+    font-family: system-ui, -apple-system, sans-serif;
+    margin: 0;
   }
 }
 
-/* Navbar – translucent white */
-.navbar {
-  @apply sticky top-0 z-50 flex items-center justify-between px-8 py-4 bg-white/70 backdrop-blur-md shadow-soft transition-all duration-300 hover:shadow-glow;
-}
+@layer utilities {
+  .glossy-bg {
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 20px 40px rgba(0, 0, 0, 0.35),
+      inset 0 1px rgba(255, 255, 255, 0.05);
+    border-radius: 1.5rem;
+  }
 
-/* Footer – translucent white */
-.footer {
-  @apply bg-white/70 backdrop-blur-md py-16 px-8 text-textdark shadow-soft transition-all duration-300 hover:shadow-glow;
-  position: relative;
-  letter-spacing: 0.5px;
-}
-.footer a {
-  @apply transition-all duration-300;
-}
-.footer a:hover {
-  color: var(--color-primary);
-  text-shadow: 0 0 6px rgba(37, 99, 235, 0.4);
-}
+  .glow-blue {
+    background: radial-gradient(
+      circle at top left,
+      rgba(42, 125, 225, 0.22),
+      transparent 60%
+    );
+  }
 
-/* Light background utility */
-.bg-light-blue {
-  background: linear-gradient(135deg, #eef6ff, #f9fcff);
-  background-size: 400% 400%;
-  animation: gradientBG 15s ease infinite;
-}
-@keyframes gradientBG {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
+  .glow-indigo {
+    background: radial-gradient(
+      circle at bottom right,
+      rgba(27, 58, 87, 0.25),
+      transparent 65%
+    );
+  }
 
-/* Form Inputs */
-input, textarea, select {
-  background: var(--color-glass);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--color-border);
-  @apply w-full p-4 text-textdark placeholder:text-textmuted transition-all duration-300;
-  border-radius: 0.5rem;
-}
-input:focus, textarea:focus, select:focus {
-  outline: none;
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.3);
-}
-
-/* Section text */
-.section-title {
-  @apply text-4xl md:text-5xl font-bold mb-4;
-  background: linear-gradient(90deg, #2563eb, #38bdf8);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.section-subtitle {
-  @apply text-lg text-textmuted mb-12 max-w-2xl;
-  line-height: 1.8;
-}
-
-/* Lists & Points */
-ul li::before {
-  content: "•";
-  color: var(--color-accent);
-  font-weight: bold;
-  display: inline-block;
-  width: 1em;
-  margin-left: -1em;
-}
-
-/* Icons hover */
-.icon {
-  transition: all 0.3s ease;
-}
-.icon:hover {
-  transform: scale(1.2);
-  color: var(--color-primary);
-  filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.4));
-}
-
-/* Card links */
-.card a {
-  @apply text-primary transition-all duration-300 font-medium;
-}
-.card a:hover {
-  color: var(--color-accent);
-  text-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+  .smooth-transition {
+    transition: all 0.35s ease;
+  }
 }

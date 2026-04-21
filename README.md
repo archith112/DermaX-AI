@@ -1,56 +1,42 @@
-# DermaX-AI  
-### AI-Powered Skin Diagnosis
-DermaX-AI is a web-based medical application designed to assist in the early detection and analysis of skin diseases using Artificial Intelligence. The platform provides an easy-to-use interface for both general users and doctors, enabling skin image-based diagnosis with visual explanations and downloadable medical reports.
+# DermaX-AI – AI-Powered Skin Disease Diagnosis
 
-## 📌 Project Overview
-DermaX-AI allows users to:
-- Enter basic personal details
-- Upload a clear image of the affected skin area
-- Receive AI-based disease prediction
-- View heatmap-based visualization of affected regions
-- Generate and download a medical diagnosis report
+## Problem Statement
+Skin diseases are often misdiagnosed or detected late due to lack of timely access to dermatologists and the complexity of visual symptoms. Existing solutions are either manual or rely on limited AI models, leading to **delayed diagnosis, low accuracy, and poor patient guidance**.
 
-The system follows a step-by-step diagnostic workflow to ensure simplicity, accuracy, and usability.
+## Proposed Solution
+**DermaX-AI** is a **Real-Time AI-Powered Skin Disease Diagnosis System** that combines:
+- **Convolutional Neural Networks (CNNs)** – Detect local lesion features like edges, texture, and color  
+- **Vision Transformers (ViT)** – Capture global patterns and context in skin images  
+- **Hybrid Diagnosis** – Combines CNN & ViT for more accurate predictions  
+- **Explainable AI (XAI)** – Generates heatmaps showing critical regions for better interpretability  
+- **User Dashboard** – Displays predicted disease, confidence scores, and historical reports  
 
-## 🎯 Target Users
-- General users seeking preliminary skin disease analysis
-- Doctors and healthcare professionals
+## Architecture
+1. **Image Upload Layer** – Users or doctors upload skin lesion images  
+2. **Image Preprocessing Module** – Cleans, normalizes, and prepares images for AI analysis  
+3. **Hybrid AI Diagnosis Module** – CNN + Vision Transformer for prediction  
+4. **Explainable AI Layer** – Generates heatmaps and prediction reliability scores  
+5. **Result & Reporting Dashboard** – Shows predictions, confidence scores, and historical analytics  
 
-## ✨ Key Features
-- AI-powered skin disease detection
-- Step-by-step diagnosis workflow
-- Image validation for skin-only uploads
-- Heatmap visualization of affected areas
-- Medical report generation (PDF / Print)
-- Clean, minimal, and professional medical UI
+## Tech Stack
+- **Frontend:** React.js, TailwindCSS  
+- **Backend:** Node.js, Express.js  
+- **Database:** MongoDB  
+- **AI/ML:** Python, TensorFlow, PyTorch  
+- **Deployment:** AWS / GCP  
 
-## 🛠 Tech Stack
+## Features
+- AI-driven skin disease prediction from uploaded images  
+- Hybrid CNN + ViT model for higher accuracy  
+- Confidence scores and heatmap explanations  
+- Historical diagnosis tracking and analytics  
+- Simple, clean, and user-friendly interface  
 
-### Frontend
-- React.js
-- Tailwind CSS
-- Vite
+## Impact
+- Enables early detection of skin diseases  
+- Assists dermatologists with AI-backed decision support  
+- Improves patient awareness and proactive healthcare  
+- Provides accessible skin disease diagnostics to remote areas  
 
-### Backend
-- Node.js 
-
-### Deployment
-- Vercel
-
-## 📁 Project Structure
-src/
-│
-├── components/
-│ ├── Navbar.jsx
-│ └── Footer.jsx
-│
-├── pages/
-│ ├── Home.jsx
-│ ├── About.jsx
-│ ├── Services.jsx
-│ └── Contact.jsx
-│
-├── App.jsx
-├── main.jsx
-├── index.css
-└── index.html
+## License
+This project is licensed under the MIT License.

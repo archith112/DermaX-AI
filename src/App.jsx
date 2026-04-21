@@ -1,34 +1,38 @@
-import { Routes, Route } from "react-router-dom";
-import Navbar from "./components/Navbar";
+import React from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import Header from "./components/Header";
 import Footer from "./components/Footer";
 
 import Home from "./pages/Home";
-import About from "./pages/About";
+import GetStarted from "./pages/GetStarted";
 import Services from "./pages/Services";
-import Contact from "./pages/Contact";
+import AboutUs from "./pages/AboutUs";
+import ContactUs from "./pages/ContactUs";
+import Dashboard from "./pages/Dashboard";
 
 function App() {
   return (
-    <div className="min-h-screen flex flex-col font-body text-textdark bg-gradient-to-br from-[#eef6ff] via-white to-[#e6f0ff] transition-colors duration-500">
-      
-      {/* Navbar */}
-      <Navbar />
+    <BrowserRouter>
+      <div className="min-h-screen flex flex-col bg-rich-black text-gunmetal">
 
-      {/* Main content with smooth fade-in animation */}
-      <main className="flex-grow">
-        <div className="container mx-auto px-4 py-8 animate-fadeIn">
+        <Header />
+
+        <main className="flex-1">
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
+            <Route path="/get-started" element={<GetStarted />} />
             <Route path="/services" element={<Services />} />
-            <Route path="/contact" element={<Contact />} />
+            <Route path="/about" element={<AboutUs />} />
+            <Route path="/contact" element={<ContactUs />} />
+            <Route path="/dashboard" element={<Dashboard />} />
           </Routes>
-        </div>
-      </main>
+        </main>
 
-      {/* Footer */}
-      <Footer />
-    </div>
+        <Footer />
+
+      </div>
+    </BrowserRouter>
   );
 }
 
